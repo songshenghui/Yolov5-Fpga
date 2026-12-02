@@ -1,0 +1,10 @@
+/.history/
+/.vscode/
+/build/
+/yolov5-venv/
+/.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.onnx
+/*_imported.mlir

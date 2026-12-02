@@ -8,3 +8,4 @@ __pycache__/
 .DS_Store
 *.onnx
 /*_imported.mlir
+/mlir/*_imported.mlir

@@ -39,4 +39,5 @@ target_link_libraries(top-opt PRIVATE
   MLIROptLib
   MLIRFuncDialect
   MLIRIR
+  MLIRTransforms
 )

@@ -710,7 +710,8 @@ def import_graph(graph):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
-    parser.add_argument("-o", "--output", type=Path, default=Path("model_imported.mlir"))
+    default_output = Path("mlir/model_imported.mlir")
+    parser.add_argument("-o", "--output", type=Path, help=f"输出路径（默认：{default_output}）")
     args = parser.parse_args()
     model = onnx.load(args.model, load_external_data=False)
     model = onnx.shape_inference.infer_shapes(model)
@@ -718,8 +719,12 @@ def main():
         mlir_text = import_graph(model.graph)
     except ValueError as error:
         parser.error(str(error))
-    args.output.write_text(mlir_text, encoding="utf-8")
-    print(f"已生成 {args.output}")
+    output = args.output
+    if output is None:
+        output = default_output
+        output.parent.mkdir(exist_ok=True)
+    output.write_text(mlir_text, encoding="utf-8")
+    print(f"已生成 {output}")
 
 
 if __name__ == "__main__":

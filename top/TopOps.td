@@ -228,3 +228,20 @@ def Top_PowOp : Op<Top_Dialect, "Pow"> {
 
   let results = (outs AnyRankedTensor:$output);
 }
+
+
+def Top_ConvSiLUOp : Op<Top_Dialect, "ConvSiLU"> {
+  let summary = "Convolution followed by SiLU";
+
+  let arguments = Top_ConvOp.arguments;
+  let results = Top_SiLUOp.results;
+}
+
+def Top_ConvSiLUAddOp : Op<Top_Dialect, "ConvSiLUAdd"> {
+  let summary = "Convolution, SiLU, and residual addition";
+  let arguments = !con(
+    (ins AnyRankedTensor:$skip, BoolAttr:$activation_is_lhs),
+    Top_ConvOp.arguments
+  );
+  let results = Top_AddOp.results;
+}
